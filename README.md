@@ -1,7 +1,7 @@
 # Secure File Sharing System
 # 🔐 Secure File Upload & Download Web App
 
-A simple Python-Flask based web application that lets users **securely upload and download files using symmetric encryption (Fernet/AES)**. Built as part of **Cyber Security Task 3** for the **Future Interns Program**.
+A simple Python-Flask based web application that lets users **securely upload and download files using symmetric encryption (Fernet/AES)**. 
 
 ---
 
