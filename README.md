@@ -1,74 +1,27 @@
-# Secure File Sharing System
-# 🔐 Secure File Upload & Download Web App
+# SecureShare
 
-A simple Python-Flask based web application that lets users **securely upload and download files using symmetric encryption (Fernet/AES)**. 
+A small Flask app for sharing files. You upload a file, it is stored encrypted, and you get a link that downloads it again. I built it during the Future Interns cyber security track.
 
----
+## How it protects a file
 
-## 🚀 Features
+- Each file is encrypted with Fernet (AES-128-CBC with an HMAC), so a changed file is noticed and refused.
+- The file name is encrypted together with the content.
+- On disk the file has a random name of 24 bytes. That name is also the link, so it cannot be guessed, and names like `../../app.py` cannot leave the folder.
+- Decryption happens in memory. The readable file is never written to the disk.
 
-- 🔐 **File Encryption** using Fernet (AES)
-- 📤 **Upload Interface** – Encrypts and saves your file securely
-- 📥 **Download Interface** – Decrypts the encrypted file and sends it back to you
-- 🌐 **Web UI** with a clean landing page to choose between Upload/Download
-- 🧠 Fully functional with auto-generated encryption key
+## What it does not protect against
 
----
+- The server has the key, so whoever controls the server can read the files. End-to-end encryption in the browser would fix that.
+- Anyone who has the link can download the file. There are no accounts and links do not expire yet.
+- It speaks plain HTTP. Put it behind HTTPS before using it outside your own computer.
 
-## 📁 Folder Structure
+## Run it
 
-FUTURE_CS_03/
-│
-├── app.py # Flask app
-├── generate_key.py # Generates Fernet key
-├── key.key # Auto-generated encryption key
-├── uploads/ # Stores encrypted + decrypted files
-├── templates/
-│ ├── home.html
-│ ├── upload.html
-│ └── download.html
-├── .gitignore
-└── README.md # You're here!
+```bash
+pip install -r requirements.txt
+python generate_key.py   # once, makes key.key
+python app.py            # http://localhost:5000
+python -m unittest       # the tests
+```
 
-
----
-
-## ⚙️ How It Works
-
-1. Run `generate_key.py` once to create `key.key`
-2. Launch the app:
-   ```bash
-   python3 app.py
-3. Navigate to http://localhost:5000 (or Codespaces URL)
-4. Upload a file → it gets encrypted & saved
-5. Download with filename.enc → it decrypts and returns the original file
-
-🛡️ Tech Stack
-Language: Python
-Framework: Flask
-Encryption: Fernet (symmetric AES)
-Runtime: GitHub Codespaces (or localhost)
-
-
-🧠 Concepts Used
-Cryptography with Fernet
-File I/O & secure storage
-Flask routing & templating
-Data security in transit
-
-📦 Requirements
-Python 3.8+
-Flask
-cryptography
-
-🙋‍♂️ Author
-Suryansh Misra
-Built for Future Interns - Cyber Security Track
-
-🧠 Future Improvements
-✅ Auto-list encrypted files on download page
-🛡️ Add user authentication
-🌍 Deploy to Render/Vercel
-
-📄 License
-MIT License
+Keep `key.key` private and keep a copy. Without it no file can be opened again.

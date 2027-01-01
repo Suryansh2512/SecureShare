@@ -1,39 +1,10 @@
 <!DOCTYPE html>
-<html>
-<head>
-    <title>Secure File Share</title>
-    <style>
-        body {
-            font-family: sans-serif;
-            background-color: #f0f2f5;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-        }
-        h1 {
-            margin-bottom: 2rem;
-        }
-        a {
-            text-decoration: none;
-            padding: 1rem 2rem;
-            margin: 1rem;
-            background-color: #41008b;
-            color: white;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: 0.3s ease;
-        }
-        a:hover {
-            background-color: #0056b3;
-        }
-    </style>
-</head>
-<body>
-    <h1>Secure File Sharing System by Suryansh</h1>
-    <a href="{{ url_for('upload_file') }}">Upload File</a>
-
-    <a href="{{ url_for('download_file') }}">Download File</a>
-</body>
+<html lang="en">
+<head><title>SecureShare</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-content:center;gap:18px;padding:24px;background:#14101f;color:#f3ecff;font:17px/1.5 system-ui,sans-serif}main{width:min(440px,90vw)}h1{font-size:30px;margin:0 0 8px}p{margin:0 0 18px;color:#c6b8dd}a.go,button{display:block;width:100%;padding:14px;border:0;border-radius:6px;background:#a06bff;color:#14101f;font:600 17px system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}a.go:hover,button:hover{background:#b78bff}:focus-visible{outline:3px solid #fff;outline-offset:3px}input{width:100%;margin-bottom:14px;padding:12px;border:1px solid #57457a;border-radius:6px;background:#1f1830;color:inherit;font:inherit}.bad{color:#ffb3c0}a{color:#c9a8ff}</style></head>
+<body><main>
+  <h1>SecureShare</h1>
+  {% if error %}<p class="bad" role="alert">{{ error }}</p>{% endif %}
+  <p>Your file is stored encrypted. Only someone with the link can download it.</p>
+  <a class="go" href="{{ url_for('upload_file') }}">Upload a file</a>
+</main></body>
 </html>
